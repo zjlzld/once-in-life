@@ -15,6 +15,15 @@
       >
         <text class="reason-text">{{ item.label }}</text>
       </view>
+      <view class="detail-label">补充说明（选填）</view>
+      <view class="detail-tip">请勿填写手机号、真实姓名、住址、单位或未成年人信息</view>
+      <textarea
+        class="detail-input"
+        placeholder="可补充举报线索，最多 200 字"
+        maxlength="200"
+        value="{{ detailInput }}"
+        bindinput="onInputDetail"
+      />
       <view class="report-error" wx:if="{{ errorText }}">{{ errorText }}</view>
       <view class="report-actions">
         <view class="btn btn-cancel {{ submitting ? 'btn-disabled' : '' }}" bindtap="onClose">取消</view>

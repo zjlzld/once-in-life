@@ -57,6 +57,31 @@
   color: #374151;
 }
 
+.detail-label {
+  font-size: 26rpx;
+  color: #374151;
+  margin-top: 8rpx;
+  margin-bottom: 6rpx;
+}
+
+.detail-tip {
+  font-size: 22rpx;
+  color: #9ca3af;
+  margin-bottom: 12rpx;
+}
+
+.detail-input {
+  width: 100%;
+  height: 160rpx;
+  padding: 16rpx;
+  box-sizing: border-box;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 16rpx;
+  background: #f9fafb;
+  font-size: 26rpx;
+  color: #374151;
+}
+
 .report-error {
   font-size: 24rpx;
   color: #c62828;

@@ -33,15 +33,15 @@ export function ok<T>(data: T, requestId: string): ApiResult<T> {
   return { code: 0, message: 'ok', data, requestId };
 }
 
-export function fail(code: string, message: string, requestId: string): ApiResult<null> {
-  return { code, message, data: null, requestId };
+export function fail<T = any>(code: string, message: string, requestId: string, data: T | null = null): ApiResult<T> {
+  return { code, message, data, requestId };
 }
 
 export function isNonEmptyString(value: unknown, maxLen = 200): value is string {
   return typeof value === 'string' && value.trim().length > 0 && value.trim().length <= maxLen;
 }
 
-/** 举报补充说明脱敏与限长，避免涉敏原文落库或进日志 */
+/** 兜底脱敏与限长：五类涉敏已在入口拦截，此处防止漏网原文落库或进日志（D-033） */
 export function sanitizeDetail(raw: unknown, maxLen = 200): string {
   if (typeof raw !== 'string') return '';
   return raw

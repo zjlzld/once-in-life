@@ -10,6 +10,7 @@ import {
   ok,
   sanitizeDetail
 } from './lib/common';
+import { detectSensitiveCategories } from './lib/sensitive';
 
 const cloud = getSdk();
 const db = cloud.database();
@@ -111,14 +112,15 @@ async function handleShare(
   requestId: string
 ): Promise<ApiResult> {
   const result = await db.runTransaction(async (transaction: any) => {
+    // 先校验内容有效性，再按 shareToken 去重，防止复用 token 换 contentId 绕过失效校验（R-D4-2）
+    const content = await getValidContent(transaction, contentId);
+    if (!content) return null;
+
     const dup = await transaction.collection(COLLECTIONS.SHARES)
       .where({ shareToken }).limit(1).get();
     if (dup.data.length > 0) {
-      return { shared: true };
+      return { shared: true, tokenMismatch: dup.data[0].contentId !== contentId };
     }
-
-    const content = await getValidContent(transaction, contentId);
-    if (!content) return null;
 
     await transaction.collection(COLLECTIONS.SHARES).add({
       data: {
@@ -137,7 +139,8 @@ async function handleShare(
   });
 
   if (!result) return fail('CONTENT_UNAVAILABLE', '内容已删除或下架，请刷新列表', requestId);
-  return ok(result, requestId);
+  if (result.tokenMismatch) return fail('INVALID_SHARE_TOKEN', '分享标识无效', requestId);
+  return ok({ shared: true }, requestId);
 }
 
 /** 举报需选理由、同内容同用户去重，进入管理员处置队列（FR-20） */
@@ -222,7 +225,24 @@ export const main = async (event: any): Promise<ApiResult> => {
         if (!valid) {
           return fail('INVALID_REPORT_REASON', '请选择举报理由', requestId);
         }
-        return handleReport(OPENID, contentId, reason as ReportReasonCode, sanitizeDetail(event?.detail), requestId);
+        const rawDetail = event?.detail;
+        if (rawDetail !== undefined && rawDetail !== null && rawDetail !== '') {
+          if (typeof rawDetail !== 'string' || rawDetail.trim().length > 200) {
+            return fail('INVALID_REPORT_DETAIL', '补充说明不能超过 200 字', requestId);
+          }
+          // D-033：举报补充说明对齐五类涉敏做提交前拦截并反馈类别，不落库、不打印原文
+          const hits = detectSensitiveCategories(rawDetail);
+          if (hits.length > 0) {
+            const labels = hits.map(item => item.label);
+            return fail(
+              'SENSITIVE_DETAIL',
+              `补充说明包含${labels.join('、')}信息，请删除后再提交`,
+              requestId,
+              { categories: hits.map(item => item.category), categoryLabels: labels }
+            );
+          }
+        }
+        return handleReport(OPENID, contentId, reason as ReportReasonCode, sanitizeDetail(rawDetail), requestId);
       }
       default:
         return fail('INVALID_ACTION', '不支持的操作', requestId);

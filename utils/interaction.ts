@@ -27,6 +27,8 @@ const ERROR_TEXT: Record<string, string> = {
   INVALID_CONTENT_ID: '内容标识无效',
   INVALID_SHARE_TOKEN: '分享标识无效',
   INVALID_REPORT_REASON: '请选择举报理由',
+  INVALID_REPORT_DETAIL: '补充说明不能超过 200 字',
+  SENSITIVE_DETAIL: '补充说明包含涉敏信息，请删除后再提交',
   CONTENT_UNAVAILABLE: '内容已删除或下架，请刷新列表',
   REPORT_DUPLICATED: '你已举报过这条内容',
   COMMENT_DISABLED: '评论功能暂未开放',
@@ -47,10 +49,16 @@ export async function callInteraction(action: string, payload: Record<string, an
     });
     const result = res && res.result ? res.result : {};
     const code = result.code === 0 ? 0 : String(result.code || 'SYSTEM_ERROR');
+    // 涉敏拦截仅回传类别标签（无原文），允许透传带类别的中文提示
+    const message = code === 0
+      ? '操作成功'
+      : (code === 'SENSITIVE_DETAIL' && Array.isArray(result.data?.categoryLabels) && result.data.categoryLabels.length > 0
+        ? `补充说明包含${result.data.categoryLabels.join('、')}信息，请删除后再提交`
+        : (ERROR_TEXT[code] || result.message || '操作未成功，请稍后重试'));
     return {
       ok: code === 0,
       code,
-      message: code === 0 ? '操作成功' : (ERROR_TEXT[code] || result.message || '操作未成功，请稍后重试'),
+      message,
       data: result.data || null
     };
   } catch (_err) {
