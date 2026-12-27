@@ -1,0 +1,36 @@
+<view wx:if="{{ visible }}" class="report-mask" bindtap="onClose">
+  <view class="report-panel" catchtap="onStopPropagation">
+    <view class="report-header">
+      <text class="report-title">{{ confirming ? '确认举报这条内容？' : '举报内容' }}</text>
+    </view>
+
+    <view wx:if="{{ !confirming }}" class="report-body">
+      <view class="report-tip">请选择举报理由，我们会尽快核实处理</view>
+      <view
+        wx:for="{{ reasons }}"
+        wx:key="code"
+        class="reason-item {{ selectedReason === item.code ? 'reason-selected' : '' }}"
+        data-code="{{ item.code }}"
+        bindtap="onSelectReason"
+      >
+        <text class="reason-text">{{ item.label }}</text>
+      </view>
+      <view class="report-error" wx:if="{{ errorText }}">{{ errorText }}</view>
+      <view class="report-actions">
+        <view class="btn btn-cancel {{ submitting ? 'btn-disabled' : '' }}" bindtap="onClose">取消</view>
+        <view class="btn btn-primary {{ submitting ? 'btn-disabled' : '' }}" bindtap="onNext">下一步</view>
+      </view>
+    </view>
+
+    <view wx:else class="report-body">
+      <view class="report-tip">举报后不可撤销，确认提交吗？</view>
+      <view class="report-error" wx:if="{{ errorText }}">{{ errorText }}</view>
+      <view class="report-actions">
+        <view class="btn btn-cancel {{ submitting ? 'btn-disabled' : '' }}" bindtap="onBack">返回修改</view>
+        <view class="btn btn-primary {{ submitting ? 'btn-disabled' : '' }}" bindtap="onConfirm">
+          {{ submitting ? '提交中…' : '确认举报' }}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

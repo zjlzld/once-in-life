@@ -14,6 +14,8 @@
     "useCompilerPlugins": false
   },
   "compileType": "miniprogram",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "useCompilerPlugins": ["typescript"],
   "simulatorPluginLibVersion": {},
   "packOptions": {
     "ignore": [],

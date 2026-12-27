@@ -1,0 +1,6 @@
+project.private.config.json
+node_modules/
+cloudfunctions/**/node_modules/
+*.log
+.DS_Store
+.workbuddy/tmp_*

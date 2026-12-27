@@ -1,0 +1,9 @@
+{
+  "name": "interaction",
+  "version": "1.0.0",
+  "description": "《人生一次》互动云函数：点赞去重、发起分享计次、举报入队与评论开关统一拒绝",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
