@@ -1,0 +1,93 @@
+<!-- 发布页：分类选择、纯文字输入、审核中状态与轮询兜底 -->
+<view class="page">
+  <view class="section">
+    <view class="section-title">选择分类</view>
+    <view class="category-row">
+      <view
+        class="category-item {{ category === 'emotional' ? 'category-active' : '' }}"
+        data-category="emotional"
+        bindtap="onSelectCategory"
+      >匿名心事</view>
+      <view
+        class="category-item {{ category === 'onceInLife' ? 'category-active' : '' }}"
+        data-category="onceInLife"
+        bindtap="onSelectCategory"
+      >人生一次</view>
+    </view>
+    <view class="section-hint">{{ category === 'emotional' ? '匿名心事不展示任何身份信息' : '记录只属于你的人生第一次' }}</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">写下想说的话</view>
+    <textarea
+      class="text-input"
+      placeholder="写下此刻想说的话，提交后先审核再公开"
+      maxlength="{{ maxLength }}"
+      value="{{ text }}"
+      bindinput="onInputText"
+      disabled="{{ status !== 'editing' && status !== 'weakNetwork' && status !== 'quotaExceeded' && status !== 'inFlightLimit' }}"
+    />
+    <view class="counter">{{ textLength }}/{{ maxLength }}</view>
+    <view class="quota-hint">普通用户每日可发布 5 篇，次日 00:00 重置</view>
+    <view wx:if="{{ quotaRemaining !== null }}" class="quota-hint">今日剩余 {{ quotaRemaining }} 篇</view>
+  </view>
+
+  <view wx:if="{{ status === 'editing' || status === 'submitting' || status === 'weakNetwork' || status === 'quotaExceeded' || status === 'inFlightLimit' }}" class="section">
+    <view wx:if="{{ status === 'quotaExceeded' }}" class="state-card state-warn">
+      <view class="state-title">今日发布次数已用完</view>
+      <view class="state-desc">{{ quotaResetHint }}</view>
+    </view>
+    <view wx:if="{{ status === 'inFlightLimit' }}" class="state-card state-warn">
+      <view class="state-title">已有内容正在审核</view>
+      <view class="state-desc">请等待审核完成后再提交</view>
+    </view>
+    <view wx:if="{{ status === 'weakNetwork' }}" class="state-card state-warn">
+      <view class="state-title">提交未成功</view>
+      <view class="state-desc">{{ feedbackText }}</view>
+    </view>
+    <view class="submit-btn {{ canSubmit ? '' : 'submit-disabled' }}" bindtap="onSubmit">
+      {{ status === 'submitting' ? '提交中…' : (status === 'weakNetwork' ? '重试提交' : '提交审核') }}
+    </view>
+    <view class="submit-tip">先审后发，通过后才会在对应分类公开</view>
+  </view>
+
+  <view wx:elif="{{ status === 'reviewing' }}" class="section">
+    <view class="state-card state-review">
+      <view class="state-title">审核中</view>
+      <view class="state-desc">{{ reviewMessage }}</view>
+      <view class="state-mini">可离开此页；结果以订阅消息通知为主，重新进入小程序也会自动查询</view>
+      <view class="state-actions">
+        <view class="state-btn {{ subscribing ? 'state-btn-disabled' : '' }}" bindtap="onSubscribe">
+          {{ subscribing ? '订阅中…' : '订阅结果通知' }}
+        </view>
+        <view class="state-btn state-btn-plain {{ polling ? 'state-btn-disabled' : '' }}" bindtap="onPollResult">
+          {{ polling ? '查询中…' : '刷新审核状态' }}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{ status === 'approved' }}" class="section">
+    <view class="state-card state-ok">
+      <view class="state-title">审核通过</view>
+      <view class="state-desc">内容已公开，可在对应分类中看到</view>
+      <view class="state-btn" bindtap="onBackFeed">返回首页</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{ status === 'rejected' }}" class="section">
+    <view class="state-card state-warn">
+      <view class="state-title">审核未通过</view>
+      <view class="state-desc">{{ rejectMessage }}</view>
+      <view class="state-btn" bindtap="onResetEdit">重新编辑</view>
+    </view>
+  </view>
+
+  <view wx:elif="{{ status === 'timeout' }}" class="section">
+    <view class="state-card state-warn">
+      <view class="state-title">审核暂不可用</view>
+      <view class="state-desc">本次预扣额度已回滚，请稍后再试</view>
+      <view class="state-btn" bindtap="onResetEdit">稍后重试</view>
+    </view>
+  </view>
+</view>

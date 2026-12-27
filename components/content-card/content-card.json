@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "style": "isolated",
+  "usingComponents": {
+    "relation-tag": "/components/relation-tag/relation-tag"
+  }
+}

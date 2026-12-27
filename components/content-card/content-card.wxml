@@ -1,0 +1,35 @@
+<!-- 内容卡片：示例角标独立左上角；仅「人生一次」非示例卡片按 viewer 注入的关系标签渲染；不含作者标识 -->
+<view class="card">
+  <view class="badge-layer">
+    <view wx:if="{{ item.isSeed }}" class="seed-badge">示例内容</view>
+    <relation-tag
+      wx:if="{{ canShowRelationSlot && relationTag }}"
+      tag="{{ relationTag }}"
+      level="{{ relationTagLevel }}"
+    />
+  </view>
+
+  <view class="card-text {{ item.isSeed ? 'card-text-seed' : '' }}">{{ item.text }}</view>
+
+  <view class="card-actions">
+    <view
+      class="action {{ liked ? 'action-liked' : '' }} {{ busy ? 'action-busy' : '' }}"
+      catchtap="onLike"
+    >
+      <text>{{ busy === 'like' ? '处理中…' : (liked ? '已赞 ' : '点赞 ') }}{{ item.likeCount }}</text>
+    </view>
+    <button
+      class="action action-button {{ busy ? 'action-busy' : '' }}"
+      open-type="share"
+      catchtap="onShare"
+    >
+      {{ busy === 'share' ? '转发中…' : '转发' }}
+    </button>
+    <view
+      class="action {{ busy ? 'action-busy' : '' }}"
+      catchtap="onReport"
+    >
+      <text>{{ busy === 'report' ? '打开中…' : '举报' }}</text>
+    </view>
+  </view>
+</view>

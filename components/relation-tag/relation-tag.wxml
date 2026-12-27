@@ -1,0 +1,2 @@
+<!-- 分级关系标签：仅按 tag 文本渲染；匿名与示例永不调用本组件 -->
+<view wx:if="{{ visibleTag }}" class="relation-tag {{ tagClass }}">{{ visibleTag }}</view>

@@ -1,0 +1,9 @@
+{
+  "name": "contentFeed",
+  "version": "1.0.0",
+  "description": "《人生一次》公开内容流云函数：分类分页与脱敏详情",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "contentPublish",
+  "version": "1.0.0",
+  "description": "《人生一次》发布与额度状态机：幂等建单、事务预扣、在途并发校验、只触发不等待审核、轮询结果",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

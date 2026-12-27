@@ -1,0 +1,167 @@
+<!-- 关系确认与昵称主动授权弹层：单实例、全中文、Skyline 安全 -->
+<view wx:if="{{ visible }}" class="relation-mask" catchtap="onClose">
+  <view class="relation-panel" catchtap="onStopPropagation">
+    <view class="relation-header">
+      <text class="relation-title">{{ titleText }}</text>
+    </view>
+
+    <view wx:if="{{ step === 'consent' }}" class="relation-body">
+      <view class="relation-tip">
+        {{ mode === 'confirm' ? '对方发出邀请，需要你主动授权确认后才会建立互认关系。' : '生成专属邀请分享给朋友，对方主动确认后才会建立互认关系。' }}
+      </view>
+      <view class="relation-tip relation-tip-soft">不会读取手机号、通讯录或微信好友关系，不做「可能认识」推断。</view>
+
+      <view wx:if="{{ mode === 'confirm' }}" class="info-box">
+        <text class="info-text">{{ codeMessage || '正在校验邀请码…' }}</text>
+      </view>
+
+      <view class="section-label">单独同意（可随时撤回）</view>
+      <view class="consent-item {{ bindConsent ? 'consent-selected' : '' }}" data-key="bindConsent" bindtap="onToggleConsent">
+        <text class="consent-box">{{ bindConsent ? '✓' : '○' }}</text>
+        <text class="consent-text">关系建边：{{ mode === 'confirm' ? '我同意与对方建立互认关系' : '仅在对方主动确认后建立互认关系' }}</text>
+      </view>
+      <view class="consent-item {{ tagConsent ? 'consent-selected' : '' }}" data-key="tagConsent" bindtap="onToggleConsent">
+        <text class="consent-box">{{ tagConsent ? '✓' : '○' }}</text>
+        <text class="consent-text">标签展示：同意在「人生一次」内容上按浏览者分级展示关系标签</text>
+      </view>
+      <view class="consent-item {{ nicknameConsent ? 'consent-selected' : '' }}" data-key="nicknameConsent" bindtap="onToggleConsent">
+        <text class="consent-box">{{ nicknameConsent ? '✓' : '○' }}</text>
+        <text class="consent-text">昵称授权：主动提供昵称用于「互认 · 昵称」标签，可跳过或撤回</text>
+      </view>
+
+      <view class="section-label">展示昵称（选填，可跳过）</view>
+      <view wx:if="{{ sdkFallbackTip }}" class="relation-tip relation-tip-soft">{{ sdkFallbackTip }}</view>
+      <input
+        wx:if="{{ canUseNicknameInput }}"
+        class="nickname-input"
+        type="nickname"
+        placeholder="选择或输入展示昵称"
+        maxlength="20"
+        value="{{ nicknameInput }}"
+        bindinput="onInputNickname"
+      />
+      <input
+        wx:else
+        class="nickname-input"
+        type="text"
+        placeholder="手动输入展示昵称"
+        maxlength="20"
+        value="{{ nicknameInput }}"
+        bindinput="onInputNickname"
+      />
+      <view class="relation-tip relation-tip-soft">仅互认对象可见，保存前经安全检测；不输入则不展示昵称标签。</view>
+
+      <view wx:if="{{ errorText }}" class="relation-error">{{ errorText }}</view>
+      <view wx:if="{{ feedbackText }}" class="relation-success">{{ feedbackText }}</view>
+      <view class="relation-actions">
+        <view class="btn btn-cancel {{ submitting ? 'btn-disabled' : '' }}" bindtap="onClose">取消</view>
+        <view
+          wx:if="{{ mode === 'confirm' }}"
+          class="btn btn-primary {{ submitting ? 'btn-disabled' : '' }}"
+          bindtap="onConfirmBind"
+        >{{ submitting ? '确认中…' : '确认建立互认关系' }}</view>
+        <view
+          wx:else
+          class="btn btn-primary {{ submitting ? 'btn-disabled' : '' }}"
+          bindtap="onGenerateInvite"
+        >{{ submitting ? '生成中…' : '生成专属邀请' }}</view>
+      </view>
+    </view>
+
+    <view wx:elif="{{ step === 'inviteResult' }}" class="relation-body">
+      <view class="code-box">
+        <text class="code-label">专属邀请码</text>
+        <text class="code-value">{{ inviteCode }}</text>
+        <text class="code-expiry">{{ inviteExpiryText }}</text>
+      </view>
+      <view class="relation-tip">分享给朋友，对方进入并主动授权确认后才会建立互认关系。</view>
+      <view wx:if="{{ errorText }}" class="relation-error">{{ errorText }}</view>
+      <view wx:if="{{ feedbackText }}" class="relation-success">{{ feedbackText }}</view>
+      <view class="relation-actions relation-actions-stack">
+        <button class="btn btn-primary" open-type="share" bindtap="onStopPropagation">分享给朋友</button>
+        <view class="btn-row">
+          <view class="btn btn-cancel" bindtap="onCopyCode">复制邀请码</view>
+          <view class="btn btn-soft" bindtap="onClose">完成</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:elif="{{ step === 'nickname' }}" class="relation-body">
+      <view class="relation-tip">昵称仅用于互认对象查看的「互认 · 昵称」标签，可随时撤回，也可以跳过。</view>
+      <view wx:if="{{ sdkFallbackTip }}" class="relation-tip relation-tip-soft">{{ sdkFallbackTip }}</view>
+      <view class="consent-item {{ nicknameConsent ? 'consent-selected' : '' }}" data-key="nicknameConsent" bindtap="onToggleConsent">
+        <text class="consent-box">{{ nicknameConsent ? '✓' : '○' }}</text>
+        <text class="consent-text">昵称授权：我主动提供该昵称，并同意仅向互认对象展示</text>
+      </view>
+      <input
+        wx:if="{{ canUseNicknameInput }}"
+        class="nickname-input"
+        type="nickname"
+        placeholder="选择或输入展示昵称"
+        maxlength="20"
+        value="{{ nicknameInput }}"
+        bindinput="onInputNickname"
+      />
+      <input
+        wx:else
+        class="nickname-input"
+        type="text"
+        placeholder="手动输入展示昵称"
+        maxlength="20"
+        value="{{ nicknameInput }}"
+        bindinput="onInputNickname"
+      />
+      <view wx:if="{{ errorText }}" class="relation-error">{{ errorText }}</view>
+      <view wx:if="{{ feedbackText }}" class="relation-success">{{ feedbackText }}</view>
+      <view class="relation-actions">
+        <view class="btn btn-cancel {{ submitting ? 'btn-disabled' : '' }}" bindtap="onSkipNickname">跳过</view>
+        <view class="btn btn-primary {{ submitting ? 'btn-disabled' : '' }}" bindtap="onSaveNickname">
+          {{ submitting ? '保存中…' : '保存昵称' }}
+        </view>
+      </view>
+    </view>
+
+    <view wx:elif="{{ step === 'revokeConfirm' }}" class="relation-body">
+      <view class="relation-tip">{{ revokeDesc }}</view>
+      <view wx:if="{{ errorText }}" class="relation-error">{{ errorText }}</view>
+      <view class="relation-actions">
+        <view class="btn btn-cancel {{ submitting ? 'btn-disabled' : '' }}" bindtap="onCancelRevoke">返回</view>
+        <view class="btn btn-primary {{ submitting ? 'btn-disabled' : '' }}" bindtap="onConfirmRevoke">
+          {{ submitting ? '处理中…' : '确认撤回' }}
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="relation-body">
+      <view class="section-label">当前授权状态</view>
+      <view wx:for="{{ consentSummary }}" wx:key="*this" class="summary-line">{{ item }}</view>
+      <view class="summary-line">已授权昵称：{{ myNickname ? myNickname : '未授权昵称' }}</view>
+      <view class="summary-line">有效互认关系：{{ relationCount }} 段</view>
+
+      <view class="relation-actions relation-actions-stack">
+        <view class="btn-row">
+          <view class="btn btn-primary" bindtap="onStartInvite">生成专属邀请</view>
+          <view class="btn btn-soft" bindtap="onStartNickname">主动授权昵称</view>
+        </view>
+        <view class="btn-row">
+          <view class="btn btn-cancel" data-target="nickname" bindtap="onAskRevoke">撤回昵称授权</view>
+          <view class="btn btn-cancel" data-target="tag" bindtap="onAskRevoke">撤回标签展示</view>
+        </view>
+        <view class="btn btn-danger" data-target="bind" bindtap="onAskRevoke">解除全部互认关系</view>
+        <view
+          wx:for="{{ relationList }}"
+          wx:key="relationId"
+          class="relation-row"
+        >
+          <text class="relation-row-text">互认关系</text>
+          <text class="relation-row-btn" data-target="one" data-id="{{ item.relationId }}" bindtap="onAskRevoke">解除</text>
+        </view>
+      </view>
+      <view wx:if="{{ errorText }}" class="relation-error">{{ errorText }}</view>
+      <view wx:if="{{ feedbackText }}" class="relation-success">{{ feedbackText }}</view>
+      <view class="relation-actions">
+        <view class="btn btn-soft" bindtap="onClose">关闭</view>
+      </view>
+    </view>
+  </view>
+</view>

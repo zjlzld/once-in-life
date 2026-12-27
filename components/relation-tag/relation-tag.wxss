@@ -1,0 +1,23 @@
+.relation-tag {
+  max-width: 260rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  line-height: 28rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+.relation-tag-mutual {
+  background: #fdf2f5;
+  border: 1rpx solid #f0c2d0;
+  color: #b83a5b;
+}
+
+.relation-tag-neutral {
+  background: #f3f4f6;
+  border: 1rpx solid #e5e7eb;
+  color: #6b7280;
+}

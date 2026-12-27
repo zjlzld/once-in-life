@@ -1,0 +1,157 @@
+<!-- 首页：双分类 + 双列瀑布流 + 全状态 + 单实例弹层 -->
+<view class="page">
+  <view class="top-bar">
+    <view class="tabs">
+      <view
+        class="tab {{ category === 'emotional' ? 'tab-active' : '' }}"
+        data-category="emotional"
+        bindtap="onSwitchCategory"
+      >匿名心事</view>
+      <view
+        class="tab {{ category === 'onceInLife' ? 'tab-active' : '' }}"
+        data-category="onceInLife"
+        bindtap="onSwitchCategory"
+      >人生一次</view>
+    </view>
+    <view class="top-actions">
+      <view class="top-entry" bindtap="onOpenRelation">互认</view>
+      <view class="top-entry" bindtap="onCheckUpdate">更新提示</view>
+      <view class="top-entry top-publish" bindtap="onGoPublish">发布</view>
+    </view>
+  </view>
+
+  <view wx:if="{{ localPreview }}" class="preview-bar">本地预览模式：当前为占位内容结构，待云服务联调</view>
+
+  <view wx:if="{{ offline }}" class="state-panel">
+    <view class="state-title">网络已断开</view>
+    <view class="state-desc">请检查网络连接后重试</view>
+    <view class="state-btn" bindtap="onRetryOffline">重新加载</view>
+  </view>
+
+  <view wx:elif="{{ initialLoading }}" class="skeleton-wrap">
+    <view class="waterfall">
+      <view class="column">
+        <view class="skeleton-card">
+          <view class="skeleton-badge"></view>
+          <view class="skeleton-line"></view>
+          <view class="skeleton-line skeleton-short"></view>
+          <view class="skeleton-line"></view>
+        </view>
+        <view class="skeleton-card skeleton-card-short">
+          <view class="skeleton-badge"></view>
+          <view class="skeleton-line"></view>
+          <view class="skeleton-line skeleton-short"></view>
+        </view>
+      </view>
+      <view class="column">
+        <view class="skeleton-card skeleton-card-short">
+          <view class="skeleton-badge"></view>
+          <view class="skeleton-line"></view>
+          <view class="skeleton-line skeleton-short"></view>
+        </view>
+        <view class="skeleton-card">
+          <view class="skeleton-badge"></view>
+          <view class="skeleton-line"></view>
+          <view class="skeleton-line"></view>
+          <view class="skeleton-line skeleton-short"></view>
+        </view>
+      </view>
+    </view>
+    <view class="footer-text">正在加载内容…</view>
+  </view>
+
+  <view wx:elif="{{ empty }}" class="state-panel">
+    <view class="state-title">这里还没有内容</view>
+    <view class="state-desc">成为第一个留下心事的人</view>
+    <view class="state-btn" bindtap="onGoPublish">去发布</view>
+  </view>
+
+  <block wx:else>
+    <view class="waterfall">
+      <view class="column">
+        <content-card
+          wx:for="{{ leftItems }}"
+          wx:key="id"
+          item="{{ item }}"
+          liked="{{ item.liked }}"
+          showRelationSlot="{{ showRelationSlot }}"
+          busy="{{ item.busyAction || '' }}"
+          bind:like="onCardLike"
+          bind:share="onCardShare"
+          bind:report="onCardReport"
+        />
+      </view>
+      <view class="column">
+        <content-card
+          wx:for="{{ rightItems }}"
+          wx:key="id"
+          item="{{ item }}"
+          liked="{{ item.liked }}"
+          showRelationSlot="{{ showRelationSlot }}"
+          busy="{{ item.busyAction || '' }}"
+          bind:like="onCardLike"
+          bind:share="onCardShare"
+          bind:report="onCardReport"
+        />
+      </view>
+    </view>
+
+    <view class="footer-state">
+      <view wx:if="{{ pageLoading }}" class="footer-text">正在加载更多…</view>
+      <view wx:elif="{{ pageError }}" class="footer-error">
+        <text class="footer-text">加载失败</text>
+        <view class="footer-retry" bindtap="onRetryPage">重试</view>
+      </view>
+      <view wx:elif="{{ end }}" class="footer-text">已经到底了</view>
+    </view>
+  </block>
+
+  <!-- 单实例弹层：按优先级互斥展示 -->
+  <view wx:if="{{ activeModal === 'update' }}" class="modal-mask" catchtap="onCloseModal">
+    <view class="modal-panel" catchtap="onStopPropagation">
+      <view class="modal-title">发现新版本</view>
+      <view class="modal-desc">本次为功能更新，更新后可体验新内容</view>
+      <view class="modal-list">
+        <view class="modal-highlight" wx:for="{{ updateHighlights }}" wx:key="*this">{{ item }}</view>
+      </view>
+      <view class="modal-actions">
+        <view class="modal-btn modal-btn-cancel" bindtap="onCloseModal">暂不更新</view>
+        <view class="modal-btn modal-btn-primary {{ updating ? 'modal-btn-disabled' : '' }}" bindtap="onConfirmUpdate">
+          {{ updating ? '更新中…' : '立即更新' }}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{ activeModal === 'result' }}" class="modal-mask" catchtap="onCloseModal">
+    <view class="modal-panel" catchtap="onStopPropagation">
+      <view class="modal-title">{{ resultTitle }}</view>
+      <view class="modal-desc">{{ resultMessage }}</view>
+      <view class="modal-actions">
+        <view class="modal-btn modal-btn-primary" bindtap="onCloseModal">知道了</view>
+      </view>
+    </view>
+  </view>
+
+  <report-modal
+    id="report-modal"
+    visible="{{ reportVisible }}"
+    contentId="{{ reportContentId }}"
+    bind:close="onReportClose"
+    bind:content-unavailable="onContentUnavailable"
+    bind:report-success="onReportSuccess"
+  />
+
+  <relation-modal
+    id="relation-modal"
+    visible="{{ relationVisible }}"
+    mode="{{ relationMode }}"
+    code="{{ relationCode }}"
+    bind:close="onRelationClose"
+    bind:invite-created="onRelationInviteCreated"
+    bind:bind-success="onRelationBindSuccess"
+    bind:unbind-success="onRelationUnbindSuccess"
+    bind:nickname-updated="onRelationNicknameUpdated"
+    bind:consent-revoked="onRelationConsentRevoked"
+  />
+</view>

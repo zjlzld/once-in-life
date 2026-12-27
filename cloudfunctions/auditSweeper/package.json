@@ -1,0 +1,9 @@
+{
+  "name": "auditSweeper",
+  "version": "1.0.0",
+  "description": "《人生一次》60s 总控兜底：扫描超时在途单据、CAS 回滚预扣额度、清理过期脱敏审计日志",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

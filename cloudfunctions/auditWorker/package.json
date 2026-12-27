@@ -1,0 +1,9 @@
+{
+  "name": "auditWorker",
+  "version": "1.0.0",
+  "description": "《人生一次》异步审核执行：规则预检、CloudBase 内置混元语义审核、msgSecCheck v2、终态事务 CAS 与订阅消息触达",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

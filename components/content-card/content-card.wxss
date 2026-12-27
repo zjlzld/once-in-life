@@ -1,0 +1,84 @@
+.card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 20rpx 20rpx 14rpx 20rpx;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.badge-layer {
+  position: absolute;
+  left: 20rpx;
+  top: 20rpx;
+  right: 20rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.seed-badge {
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: #fdf2f5;
+  border: 1rpx solid #f4cbd7;
+  color: #b83a5b;
+  font-size: 20rpx;
+  line-height: 28rpx;
+}
+
+.relation-slot {
+  width: 96rpx;
+  height: 32rpx;
+  box-sizing: border-box;
+}
+
+.card-text {
+  margin-top: 52rpx;
+  font-size: 28rpx;
+  line-height: 42rpx;
+  color: #1f2430;
+  word-break: break-all;
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 24rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid #f0f1f3;
+}
+
+.action {
+  flex: 1;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #6b7280;
+  box-sizing: border-box;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-height: 40rpx;
+  font-weight: normal;
+}
+
+.action-liked {
+  color: #d94f70;
+}
+
+.action-busy {
+  opacity: 0.6;
+}

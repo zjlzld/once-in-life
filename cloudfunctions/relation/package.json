@@ -1,0 +1,9 @@
+{
+  "name": "relation",
+  "version": "1.0.0",
+  "description": "《人生一次》关系确认、邀请配对码与昵称主动授权云函数（前端直调，10s，统一信封）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

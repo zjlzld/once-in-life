@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "人生一次",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "content-card": "/components/content-card/content-card",
+    "report-modal": "/components/report-modal/report-modal",
+    "relation-modal": "/components/relation-modal/relation-modal"
+  }
+}

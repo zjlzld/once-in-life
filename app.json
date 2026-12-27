@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/feed/feed",
+    "pages/publish/publish"
+  ],
+  "window": {
+    "navigationBarTitleText": "人生一次",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f7f7",
+    "backgroundTextStyle": "dark"
+  },
+  "renderer": "skyline",
+  "lazyCodeLoading": "requiredComponents"
+}

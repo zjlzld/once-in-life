@@ -1,0 +1,9 @@
+{
+  "name": "seedImport",
+  "version": "1.0.0",
+  "description": "《人生一次》示例内容增量合入云函数：按 seedId 幂等 insert-if-absent",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

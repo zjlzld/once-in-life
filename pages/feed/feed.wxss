@@ -1,0 +1,262 @@
+.page {
+  min-height: 100vh;
+  background: #f6f7f9;
+  box-sizing: border-box;
+}
+
+.top-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #ffffff;
+  padding: 16rpx 20rpx 0 20rpx;
+  border-bottom: 1rpx solid #eceef1;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+
+.tab {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: #6b7280;
+  border-bottom: 4rpx solid transparent;
+  margin-right: 16rpx;
+}
+
+.tab-active {
+  color: #1f2430;
+  font-weight: 600;
+  border-bottom-color: #d94f70;
+}
+
+.top-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-left: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.top-entry {
+  padding: 10rpx 16rpx;
+  margin-left: 8rpx;
+  border-radius: 12rpx;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 22rpx;
+  line-height: 28rpx;
+}
+
+.top-publish {
+  background: #d94f70;
+  color: #ffffff;
+}
+
+.preview-bar {
+  padding: 14rpx 20rpx;
+  background: #fff7e8;
+  color: #9a6700;
+  font-size: 22rpx;
+  line-height: 32rpx;
+}
+
+.waterfall {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 16rpx;
+  box-sizing: border-box;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.column:first-child {
+  margin-right: 16rpx;
+}
+
+.footer-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 16rpx 40rpx 16rpx;
+}
+
+.footer-error {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #9ca3af;
+  line-height: 36rpx;
+}
+
+.footer-retry {
+  margin-left: 20rpx;
+  padding: 8rpx 24rpx;
+  border-radius: 12rpx;
+  background: #ffffff;
+  border: 1rpx solid #e5e7eb;
+  color: #d94f70;
+  font-size: 24rpx;
+  line-height: 32rpx;
+}
+
+.state-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.state-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2430;
+  margin-bottom: 16rpx;
+}
+
+.state-desc {
+  font-size: 26rpx;
+  color: #6b7280;
+  text-align: center;
+  margin-bottom: 36rpx;
+}
+
+.state-btn {
+  padding: 16rpx 48rpx;
+  border-radius: 16rpx;
+  background: #d94f70;
+  color: #ffffff;
+  font-size: 28rpx;
+  line-height: 36rpx;
+}
+
+.skeleton-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.skeleton-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  box-sizing: border-box;
+}
+
+.skeleton-card-short {
+  padding-bottom: 40rpx;
+}
+
+.skeleton-badge {
+  width: 112rpx;
+  height: 32rpx;
+  border-radius: 8rpx;
+  background: #eef0f3;
+  margin-bottom: 24rpx;
+}
+
+.skeleton-line {
+  height: 28rpx;
+  border-radius: 8rpx;
+  background: #eef0f3;
+  margin-bottom: 16rpx;
+}
+
+.skeleton-short {
+  width: 72%;
+}
+
+.modal-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-panel {
+  width: 600rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1f2430;
+  margin-bottom: 16rpx;
+}
+
+.modal-desc {
+  font-size: 26rpx;
+  color: #6b7280;
+  line-height: 38rpx;
+  margin-bottom: 20rpx;
+}
+
+.modal-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24rpx;
+}
+
+.modal-highlight {
+  font-size: 26rpx;
+  color: #374151;
+  line-height: 38rpx;
+  margin-bottom: 8rpx;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: row;
+  margin-top: 12rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+}
+
+.modal-btn-cancel {
+  margin-right: 20rpx;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.modal-btn-primary {
+  background: #d94f70;
+  color: #ffffff;
+}
+
+.modal-btn-disabled {
+  opacity: 0.6;
+}
